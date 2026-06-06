@@ -23,28 +23,28 @@ const menuPreview = [
   {
     category: 'Small Plates',
     items: [
-      ['Pork Belly Buns (2) 肉夹馍', '7.5'],
-      ['Scallion Pancake 葱油饼', '5'],
-      ['Crab Rangoon 炸蟹角', '(6) 5.5 / (15) 10.5'],
-      ['Szechuan Wontons 四川云吞', '8'],
+      ['Pork Belly Buns (2)', '7.5'],
+      ['Scallion Pancake', '5'],
+      ['Crab Rangoon', '(6) 5.5 / (15) 10.5'],
+      ['Szechuan Wontons', '8'],
     ],
   },
   {
     category: 'Handmade Dumplings',
     items: [
-      ['Pork & Napa (7) 白菜猪肉', '9'],
-      ['Chicken & Cabbage (8) 鸡肉白菜', '9'],
-      ['Beef Dumplings (7) 牛肉饺子', '10.5'],
-      ['House Dumplings (7) 三鲜水饺', '9.5'],
+      ['Pork & Napa (7)', '9'],
+      ['Chicken & Cabbage (8)', '9'],
+      ['Beef Dumplings (7)', '10.5'],
+      ['House Dumplings (7)', '9.5'],
     ],
   },
   {
     category: 'Main Dishes',
     items: [
-      ['Dan Dan Noodle 担担面', '14'],
-      ['Spicy Beef Noodle 兰州牛肉面', '16'],
-      ['Orange Chicken 橙皮鸡', '15'],
-      ['Singapore Vermicelli 新加坡炒米粉', '16'],
+      ['Dan Dan Noodle', '14'],
+      ['Spicy Beef Noodle', '16'],
+      ['Orange Chicken', '15'],
+      ['Singapore Vermicelli', '16'],
     ],
   },
 ]
@@ -71,6 +71,15 @@ const locations = [
     phone: '716-259-8657',
     map: 'https://maps.app.goo.gl/4FQVqbVvwMrkppQP8',
   },
+]
+
+const tickerItems = [
+  'Handmade Daily',
+  'Soup Dumplings',
+  'Big Flavor',
+  'Rochester',
+  'Buffalo',
+  'Comfort Food',
 ]
 
 const siteUrl = 'https://www.ogdumplinghouseny.com'
@@ -113,6 +122,16 @@ function App() {
           <div className="hero-media" aria-label="Dumplings and buns spread">
             <img src={images.hero} alt="" />
           </div>
+        </section>
+
+        <section className="flavor-ticker" aria-label="Restaurant highlights">
+          {[0, 1].map((line) => (
+            <div aria-hidden={line === 1 ? 'true' : undefined} key={line}>
+              {tickerItems.map((item) => (
+                <span key={`${line}-${item}`}>{item}</span>
+              ))}
+            </div>
+          ))}
         </section>
 
         <section className="story-band" id="story">
@@ -210,8 +229,8 @@ function App() {
 
         <section className="testimonial">
           <blockquote>
-            “I come here every time I’m in Rochester because the food is so
-            deliciously on-point.”
+            "I come here every time I'm in Rochester because the food is so
+            deliciously on-point."
           </blockquote>
           <p>Racheal J.</p>
         </section>
@@ -225,7 +244,7 @@ function App() {
           <a href={`${siteUrl}/online-ordering`}>Order Online</a>
           <a href="#locations">Locations</a>
         </nav>
-        <p>© 2026 by OG Dumpling House. Built by Spark Media NYC.</p>
+        <p>Copyright 2026 by OG Dumpling House. Built by Spark Media NYC.</p>
       </footer>
     </div>
   )
